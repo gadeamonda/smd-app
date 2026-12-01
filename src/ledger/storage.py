@@ -26,6 +26,7 @@ def read_csv(path: Path) -> list[Transaction]:
             for row in csv.DictReader(f)
         ]
 
+
 def find_account(session: Session, name: str) -> Account | None:
     """The account with this name, or None if there is none."""
     return session.scalars(select(Account).where(Account.name == name)).first()
