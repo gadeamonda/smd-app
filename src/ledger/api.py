@@ -85,7 +85,6 @@ def create_transaction(new: NewTransaction, session: SessionDep) -> TransactionO
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(error)) from None
 
 
-
 @app.delete(
     "/api/transactions/{transaction_id}", status_code=status.HTTP_204_NO_CONTENT
 )
