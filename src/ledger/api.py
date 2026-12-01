@@ -71,7 +71,8 @@ def list_transactions(
 def get_transaction(transaction_id: int, session: SessionDep) -> TransactionOut:
     transaction = storage.get_transaction(session, transaction_id)
     if transaction is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, f"there is no transaction {transaction_id}")
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"there is no transaction {transaction_id}"
+        )
     return transaction
 
 
