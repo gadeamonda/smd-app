@@ -59,30 +59,31 @@ def list_accounts(session: SessionDep) -> list[AccountOut]:
 
 
 @app.get("/api/transactions")
-def list_transactions(session: SessionDep) -> list[TransactionOut]:
-    # TODO 1: add two optional query parameters, account and category, and pass
-    #         them to storage.load_transactions, which accepts them as keyword
-    #         arguments.
-    return storage.load_transactions(session)
+def list_transactions(
+    session: SessionDep,
+    account: str | None = None,
+    category: str | None = None,
+) -> list[TransactionOut]:
+    return storage.load_transactions(session, account=account, category=category)
 
 
 @app.get("/api/transactions/{transaction_id}")
 def get_transaction(transaction_id: int, session: SessionDep) -> TransactionOut:
     transaction = storage.get_transaction(session, transaction_id)
-    # TODO 2: if there is no transaction with this id (transaction is None),
-    #         raise an HTTPException with the status 404 and a clear message,
-    #         as delete_transaction does.
+    if transaction is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"there is no transaction {transaction_id}")
     return transaction
 
 
 @app.post("/api/transactions", status_code=status.HTTP_201_CREATED)
 def create_transaction(new: NewTransaction, session: SessionDep) -> TransactionOut:
-    # TODO 3: storage.add_transaction raises a ValueError when the transaction
-    #         breaks a business rule. Catch it, and raise an HTTPException with
-    #         the status 400 and the message of the error, str(error).
-    return storage.add_transaction(
-        session, new.account, new.amount, new.category, new.description, new.date
-    )
+    try:
+        return storage.add_transaction(
+            session, new.account, new.amount, new.category, new.description, new.date
+        )
+    except ValueError as error:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(error)) from None
+
 
 
 @app.delete(
