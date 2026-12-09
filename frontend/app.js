@@ -100,10 +100,11 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault(); // stay on this page: the code below sends the data
   const transaction = Object.fromEntries(new FormData(form));
   try {
-    // TODO 2: send `transaction` to the API with callApi: a POST request to
-    //         /transactions, with the header Content-Type: application/json and
-    //         the body JSON.stringify(transaction). Keep the answer in `created`.
-    throw new Error("TODO 2: not written yet");
+    const created = await callApi("/transactions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(transaction),
+    });
     showMessage(`Added transaction ${created.id}`, "ok");
     form.reset();
     await refresh();
